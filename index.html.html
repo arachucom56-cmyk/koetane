@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="こえたね — 声を出す人と、形にする企業をつなぐ。">
+<title>こえたね — あなたの「あったらいいのに」を、誰かが形にする場所。</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<style>
+  :root{
+    --paper:#FBF6F3; --surface:#FFFFFF; --ink:#1F1722; --muted:#7C6E75;
+    --accent:#DE3E6B; --accent-ink:#B32552; --accent-soft:#F7DCE5;
+    --line:#ECE1DC; --shadow:0 1px 2px rgba(31,23,34,.04),0 12px 32px -12px rgba(31,23,34,.14);
+    --font-display:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;
+    --font-sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium",YuGothic,"Noto Sans JP",Meiryo,system-ui,sans-serif;
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#161119;--surface:#201826;--ink:#F3ECEF;--muted:#A99BA3;
+      --accent:#FF6E93;--accent-ink:#FF97B2;--accent-soft:#37212E;--line:#2E2430;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -16px rgba(0,0,0,.55);}
+  }
+  :root[data-theme="light"]{--paper:#FBF6F3;--surface:#FFFFFF;--ink:#1F1722;--muted:#7C6E75;--accent:#DE3E6B;--accent-ink:#B32552;--accent-soft:#F7DCE5;--line:#ECE1DC;--shadow:0 1px 2px rgba(31,23,34,.04),0 12px 32px -12px rgba(31,23,34,.14);}
+  :root[data-theme="dark"]{--paper:#161119;--surface:#201826;--ink:#F3ECEF;--muted:#A99BA3;--accent:#FF6E93;--accent-ink:#FF97B2;--accent-soft:#37212E;--line:#2E2430;--shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -16px rgba(0,0,0,.55);}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);line-height:1.75;-webkit-font-smoothing:antialiased;letter-spacing:.01em;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;display:inline-flex;align-items:center;gap:.6em}
+  .eyebrow::before{content:"";width:26px;height:1.5px;background:var(--accent)}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;letter-spacing:.01em;line-height:1.3}
+  a{color:inherit}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--font-sans);font-weight:700;font-size:1rem;padding:.85em 1.6em;border-radius:999px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ink{background:var(--ink);color:var(--paper);box-shadow:var(--shadow)}
+  .btn-ink:hover{transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--font-display);font-weight:600;font-size:1.28rem;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:.5em}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .nav-links{display:none;gap:24px;font-size:.9rem;color:var(--muted)}
+  .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--accent-ink)}
+  @media(min-width:820px){.nav-links{display:flex}}
+
+  .hero{position:relative;padding:80px 0 70px;text-align:center}
+  .hero h1{font-size:clamp(2.1rem,5.6vw,3.6rem);margin:.5em auto .35em;max-width:20em}
+  .hero h1 .hl{display:block}
+  .hero h1 em{font-style:normal;color:var(--accent-ink);background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+  .lede{font-size:clamp(1rem,2.1vw,1.18rem);color:var(--muted);max-width:48em;margin:0 auto}
+  .lede .l1,.lede .l2{display:block}
+  @media(min-width:760px){.lede .l1{white-space:nowrap}}
+  .hero .eyebrow{justify-content:center}
+
+  .doors{display:grid;gap:18px;grid-template-columns:1fr;margin-top:40px;text-align:left}
+  @media(min-width:760px){.doors{grid-template-columns:1fr 1fr}}
+  .door{border-radius:22px;padding:32px 30px;box-shadow:var(--shadow);text-decoration:none;display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--line);transition:transform .16s ease,box-shadow .16s ease;min-height:230px}
+  .door:hover{transform:translateY(-4px)}
+  .door .dlabel{font-size:.78rem;letter-spacing:.1em;font-weight:700}
+  .door h3{font-size:1.6rem;margin:.1em 0 .1em}
+  .door p{margin:0;font-size:1rem}
+  .door .go{margin-top:auto;padding-top:14px;font-weight:700;display:inline-flex;gap:.45em;align-items:center}
+  .door.a{background:var(--accent-soft);border-color:var(--accent)}
+  .door.a .dlabel{color:var(--accent-ink)}.door.a h3{color:var(--accent-ink)}.door.a p{color:var(--ink)}.door.a .go{color:var(--accent-ink)}
+  .door.b{background:var(--ink);border-color:var(--ink)}
+  .door.b .dlabel{color:color-mix(in srgb,var(--paper) 60%,transparent)}.door.b h3{color:var(--paper)}.door.b p{color:color-mix(in srgb,var(--paper) 74%,transparent)}.door.b .go{color:var(--accent)}
+
+  /* connect strip */
+  .connect{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,var(--paper));padding:34px 0}
+  .flow{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center;justify-content:center;font-size:.95rem}
+  .node{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.5em 1.1em;font-weight:700;box-shadow:var(--shadow)}
+  .node.mid{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .flow .ar{color:var(--accent);font-weight:700}
+
+  section{padding:74px 0;border-top:1px solid var(--line)}
+  .band{background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
+  .sec-head{max-width:42em;margin-bottom:38px}
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:.35em 0 .35em}
+  .sec-head p{color:var(--muted);font-size:1.04rem;margin:0;max-width:36em}
+
+  .cards{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .card .k{font-family:var(--font-display);font-size:1.5rem;color:var(--accent-ink);line-height:1}
+  .card h3{font-size:1.14rem;margin:.6em 0 .35em}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+
+  .flowbox{max-width:760px;display:flex;flex-direction:column;gap:12px;margin-top:26px}
+  .bub{border-radius:16px;padding:14px 18px;max-width:82%;box-shadow:var(--shadow)}
+  .bub .who{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:.3em;opacity:.85}
+  .bub p{margin:0;font-size:1rem}
+  .b-voice{align-self:flex-start;background:color-mix(in srgb,var(--ink) 5%,var(--surface));border:1px solid var(--line);border-bottom-left-radius:4px}
+  .b-voice .who{color:var(--muted)}
+  .b-ai{align-self:flex-start;background:var(--ink);color:var(--paper);border-bottom-left-radius:4px}
+  .b-ai .who{color:var(--accent)}
+  .b-real{align-self:flex-end;background:var(--accent-soft);border:1px solid var(--accent);border-bottom-right-radius:4px}
+  .b-real .who{color:var(--accent-ink)}.b-real p{font-weight:700}
+  .result{margin-top:6px;border-radius:16px;border:1.5px solid var(--accent);background:var(--surface);padding:18px 20px;box-shadow:var(--shadow)}
+  .result .who{color:var(--accent-ink);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:.4em}
+  .result b{color:var(--ink)}
+
+  .proof{display:grid;gap:26px;grid-template-columns:1fr;align-items:center}
+  @media(min-width:700px){.proof{grid-template-columns:auto 1fr}}
+  .stat{background:var(--accent);color:#fff;border-radius:22px;padding:28px 38px;text-align:center;box-shadow:var(--shadow)}
+  .stat .n{font-family:var(--font-display);font-size:4.2rem;font-weight:600;line-height:.95;font-variant-numeric:tabular-nums}
+  .stat .u{font-size:.9rem;font-weight:700;opacity:.95;margin-top:.3em}
+  .proof p{margin:0;font-size:1.1rem;color:var(--ink);max-width:26em}.proof p b{color:var(--accent-ink)}
+
+  .sec-cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+
+  footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+  .foot-in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+
+  .cta-note{margin-top:16px;font-size:.92rem;color:var(--muted);max-width:40em;line-height:1.7}
+  .cta-note b{color:var(--ink)}
+  .modal[hidden]{display:none}
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal-bg{position:absolute;inset:0;background:rgba(20,14,24,.55)}
+  .modal-card{position:relative;z-index:1;background:var(--surface);border:1px solid var(--line);border-radius:20px;max-width:470px;width:100%;padding:30px 28px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);max-height:90vh;overflow:auto}
+  .modal-x{position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer}
+  .modal-card h3{font-size:1.4rem;margin:.3em 0 .4em}
+  .modal-lede{color:var(--muted);font-size:.95rem;margin:0 0 18px}
+  .modal-lede b{color:var(--ink)}
+  #consult-form{display:flex;flex-direction:column;gap:12px}
+  #consult-form label{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:700;color:var(--ink)}
+  #consult-form input,#consult-form select,#consult-form textarea{font-family:var(--font-sans);font-size:1rem;font-weight:400;padding:.6em .8em;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+  #consult-form input:focus,#consult-form select:focus,#consult-form textarea:focus{outline:none;border-color:var(--accent)}
+  .modal-note{font-size:.8rem;color:var(--muted);margin:14px 0 0}
+  .modal-note a{color:var(--accent-ink);font-weight:700}
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="dot"></span>こえたね</a>
+    <div class="nav-links">
+      <a href="#for-people">声を出す人へ</a>
+      <a href="#for-business">企業・お店へ</a>
+      <a href="#proof">実績</a>
+    </div>
+    <a class="btn btn-primary" style="font-size:.9rem;padding:.6em 1.15em" href="#for-people">声を出す</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">声を出す人と、形にする企業をつなぐ</span>
+    <h1><span class="hl">あなたの「あったらいいのに」を、</span><span class="hl"><em>誰かが形にする</em>場所。</span></h1>
+    <p class="lede"><span class="l1">困りごとやアイデアを、ひとことで投稿。同じ思いの誰かや企業が答えてくれて、</span><span class="l2">まだ世に無いものは、商品・サービスとして形になるかもしれない。</span></p>
+
+    <div class="doors">
+      <a class="door a" href="#for-people">
+        <span class="dlabel">困りごと・アイデアがある人</span>
+        <h3>声を出す人はこちら</h3>
+        <p>あなたの「困った」に、解決策が返ってくる。無いものは、企業が作るかも。</p>
+        <span class="go">声を出す（無料）→</span>
+      </a>
+      <a class="door b" href="#for-business">
+        <span class="dlabel">声を活かしたい 企業・お店</span>
+        <h3>受け取る側はこちら</h3>
+        <p>たくさんの生活者のリアルな声を、AIが整理してお届け。</p>
+        <span class="go">声を受け取る →</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="connect">
+  <div class="wrap">
+    <div class="flow">
+      <span class="node">① あなたが声を出す</span>
+      <span class="ar">→</span>
+      <span class="node mid">② みんなが答える／AIが整理</span>
+      <span class="ar">→</span>
+      <span class="node">③ 企業・お店が形にする</span>
+      <span class="ar">→</span>
+      <span class="node">④ 解決が、街に返ってくる</span>
+    </div>
+  </div>
+</div>
+
+<section id="for-people">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">声を出す人へ</span>
+      <h2>あなたの「困った」に、答えが返ってくる。</h2>
+      <p>「こんなのあったらいいのに」「これが不便」を、ひとことつぶやくだけ。ためこんでいたモヤモヤが、解決に向かって動き出します。</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="k">01</div><h3>誰かが答えをくれる</h3><p>「それ、こうすると良いよ」「これが便利だよ」——同じ経験をした人や企業が、あなたの困りごとに答えてくれる。</p></div>
+      <div class="card reveal"><div class="k">02</div><h3>無いものは、企業が作るかも</h3><p>まだ世に無ければ、あなたの声が企業に届く。商品やサービスとして、形になるかもしれない。</p></div>
+      <div class="card reveal"><div class="k">03</div><h3>気軽・無料・匿名でOK</h3><p>うまくまとめなくて大丈夫。思いついた「あったらいいな」を、ひとことで。</p></div>
+    </div>
+    <div class="sec-cta">
+      <a class="btn btn-primary" href="https://padlet.com/arachucom56/padlet-ac2yvqo9zwbasiv2" target="_blank" rel="noopener">声を出してみる（無料）→</a>
+    </div>
+  </div>
+</section>
+
+<section id="for-business" class="band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">企業・お店へ</span>
+      <h2>生活者の本音を、AIが整理してお渡しします。</h2>
+      <p>アンケートでもレビューでも届かない、街のリアルな声。ばらばらな“つぶやき”を、AIが使える形に整えて届けます。</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="k">01</div><h3>多くの生の声を集約</h3><p>地域の生活者から、要望・不満・来ない理由・アイデアまで、大量のリアルな声を。</p></div>
+      <div class="card reveal"><div class="k">02</div><h3>AIが整理・分類</h3><p>玉石混交の声を、AIが「未充足ニーズ／改善点／こんな店なら」へ構造化します。</p></div>
+      <div class="card reveal"><div class="k">03</div><h3>商品開発・集客に直結</h3><p>次に作るべきもの、明日できる打ち手が見える。惜しい非顧客の本音まで。</p></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:52px;margin-bottom:0">
+      <span class="eyebrow">届く声の一例</span>
+      <h2 style="font-size:1.4rem">消えるはずの一言が、“打ち手”になる。</h2>
+    </div>
+    <div class="flowbox">
+      <div class="bub b-voice reveal"><div class="who">集まった声</div><p>花屋に入りづらい。男だから、なんだか気恥ずかしい。</p></div>
+      <div class="bub b-ai reveal"><div class="who">AI</div><p>定期便で家に届くサブスクもありますよ？</p></div>
+      <div class="bub b-real reveal"><div class="who">本音</div><p>いや、自分で選びたい。でも声をかけられるのが気まずいんだ。</p></div>
+      <div class="result reveal">
+        <div class="who">→ AIが整理</div>
+        <p><b>男性の非顧客は「接客プレッシャー」で入店を避けている。</b><br>打ち手 … <b>声かけ無しで選べる導線・明快な値札・「見るだけOK」表示</b></p>
+      </div>
+    </div>
+    <div class="sec-cta">
+      <a class="btn btn-ink" href="#consult" data-consult>声を受け取る（相談する）→</a>
+    </div>
+    <p class="cta-note">※「こえたね」は現在テスト中のサービスです。ボタンからご連絡ください。</p>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">最初の手応え</span>
+      <h2>「人は声を出さない」は、思い込みだった。</h2>
+    </div>
+    <div class="proof reveal">
+      <div class="stat"><div class="n">48</div><div class="u">件の声 / 数時間で</div></div>
+      <p>テスト公開から、わずか数時間で <b>48件</b> のリアルな声が集まりました。気軽に話せる場さえあれば、街の“つぶやき”は集まります。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>こえたね — 声を出す人と、形にする企業をつなぐ。</span>
+    <span>イデア・コレクト</span>
+  </div>
+</footer>
+
+<div class="modal" id="consult" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="consult-title">
+    <button class="modal-x" data-close aria-label="閉じる">&times;</button>
+    <span class="eyebrow">企業・お店の方へ</span>
+    <h3 id="consult-title">ご連絡ありがとうございます。</h3>
+    <p class="modal-lede">「こえたね」は現在<b>テスト中</b>のサービスです。まだ準備段階ですが、もしよければ <b>サービス向上のため、15分ほどお話（インタビュー）</b> を聞かせていただけませんか？ 下記にご記入のうえ送信いただけると嬉しいです。</p>
+    <form id="consult-form">
+      <label>お店・会社名<input type="text" name="name" placeholder="例：〇〇フラワー"></label>
+      <label>業種<input type="text" name="biz" placeholder="例：花屋 / 服屋 / 飲食 など"></label>
+      <label>インタビューへの協力<select name="itv"><option>協力できます</option><option>相談したい</option><option>まずは話を聞きたい</option></select></label>
+      <label>メッセージ（任意）<textarea name="msg" rows="3" placeholder="聞いてみたいこと・ご相談など"></textarea></label>
+      <button type="submit" class="btn btn-ink" style="width:100%;justify-content:center;margin-top:4px">メールで送信する →</button>
+    </form>
+    <p class="modal-note">送信すると、記入内容が入った下書きメールが開きます（宛先：運営）。開かない場合は <a href="mailto:arachu.com.56@gmail.com?subject=%E3%81%93%E3%81%88%E3%81%9F%E3%81%AD%EF%BD%9C%E3%81%8A%E8%A9%B1%E3%82%92%E8%81%9E%E3%81%8B%E3%81%9B%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84&body=%E3%81%AF%E3%81%98%E3%82%81%E3%81%BE%E3%81%97%E3%81%A6%E3%80%82%E3%80%8C%E3%81%93%E3%81%88%E3%81%9F%E3%81%AD%E3%80%8D%E3%81%AB%E8%88%88%E5%91%B3%E3%82%92%E6%8C%81%E3%81%A1%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E2%96%A0%20%E3%81%8A%E5%BA%97%E3%83%BB%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0A%E2%96%A0%20%E6%A5%AD%E7%A8%AE%EF%BC%9A%0A%E2%96%A0%20%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%93%E3%83%A5%E3%83%BC%EF%BC%8815%E5%88%86%E3%81%BB%E3%81%A9%EF%BC%89%E3%81%B8%E3%81%AE%E5%8D%94%E5%8A%9B%EF%BC%9A%E5%8F%AF%20/%20%E4%B8%8D%E5%8F%AF%0A%E2%96%A0%20%E8%81%9E%E3%81%84%E3%81%A6%E3%81%BF%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%E3%83%BB%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%9A%0A">こちらから直接メール</a>。</p>
+  </div>
+</div>
+
+<script>
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  (function(){
+    var modal=document.getElementById('consult');
+    function openM(){modal.hidden=false;document.body.style.overflow='hidden';var i=modal.querySelector('input');if(i)i.focus();}
+    function closeM(){modal.hidden=true;document.body.style.overflow='';}
+    document.querySelectorAll('[data-consult]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openM();});});
+    modal.querySelectorAll('[data-close]').forEach(function(x){x.addEventListener('click',closeM);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeM();});
+    var form=document.getElementById('consult-form');
+    if(form){form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var f=e.target;
+      var lines=['はじめまして。「こえたね」に興味を持ちました。','',
+        '■ お店・会社名：'+f.name.value,
+        '■ 業種：'+f.biz.value,
+        '■ インタビュー：'+f.itv.value,
+        '■ メッセージ：'+f.msg.value,''];
+      var body=lines.join(String.fromCharCode(10));
+      var subj='こえたね｜お話を聞かせてください';
+      window.location.href='mailto:arachu.com.56@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    });}
+  })();
+</script>
+
+</body>
+</html>
